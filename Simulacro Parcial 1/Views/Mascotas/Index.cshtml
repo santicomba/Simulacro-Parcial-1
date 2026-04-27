@@ -1,0 +1,50 @@
+﻿@model IEnumerable<Simulacro_Parcial_1.Models.Mascotas>
+@{
+    ViewData["Title"] = "Listado de Mascotas";
+}
+
+<div class="container mt-4">
+    <h1>Listado de Mascotas</h1>
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Registrar nueva mascota</a>
+    </p>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">
+            Aún no se cargó ninguna mascota.
+        </div>
+    }
+    else
+    {
+        <p><strong>Total de mascotas registradas: @Model.Count()</strong></p>
+
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                    <th>@Html.DisplayNameFor(model => model.Especie)</th>
+                    <th>@Html.DisplayNameFor(model => model.Edad)</th>
+                    <th>@Html.DisplayNameFor(model => model.NombreDuenio)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Especie)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Edad)</td>
+                        <td>@Html.DisplayFor(modelItem => item.NombreDuenio)</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
